@@ -10,6 +10,7 @@ robinhood-chain-kit is an open-source repository by nirholas, part of the three.
 - [Install](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#install)
 - [Quickstart](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#quickstart)
 - [API reference](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#api-reference)
+- [FAQ](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#faq)
 - [Examples](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#examples)
 - [Documentation](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#documentation)
 - [Testing](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/README.md#testing)

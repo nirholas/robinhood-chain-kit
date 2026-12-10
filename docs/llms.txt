@@ -1,0 +1,15 @@
+# hoodkit
+
+> hoodkit is a TypeScript toolkit for Robinhood Chain (chain ID 4663): reconnect-safe streams, read-through caching, multicall batching, a local SQLite indexer, trading-strategy primitives and React hooks, built on the hoodchain SDK. npm package: hoodkit.
+
+## Docs
+
+- [README](https://github.com/nirholas/robinhood-chain-kit/blob/main/README.md): install, quickstart, API reference and FAQ
+- [Guides](https://nirholas.github.io/robinhood-chain-kit/guides.html): one guide per module
+- [AGENTS.md](https://github.com/nirholas/robinhood-chain-kit/blob/main/AGENTS.md): build, test and layout for coding agents
+
+## Source
+
+- [GitHub](https://github.com/nirholas/robinhood-chain-kit)
+- [npm](https://www.npmjs.com/package/hoodkit)
+- [hoodchain SDK](https://github.com/nirholas/robinhood-chain-sdk): the base SDK hoodkit builds on

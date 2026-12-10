@@ -1,11 +1,11 @@
-# hoodkit
+# hoodkit: streams, caching, indexer and strategy toolkit for Robinhood Chain
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/robinhood-chain-kit?style=flat&logo=github)](https://github.com/nirholas/robinhood-chain-kit/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/robinhood-chain-kit?style=flat)](https://github.com/nirholas/robinhood-chain-kit/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/robinhood-chain-kit/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/robinhood-chain-kit/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
  
-**The power-user toolkit for [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663) — built on top of [`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk).**
+**hoodkit is a TypeScript toolkit for Robinhood Chain (chain ID 4663) that adds reconnect-safe streams, read-through caching, multicall batching, a local SQLite indexer, trading-strategy primitives and React hooks on top of the [`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk) SDK.**
 
 `hoodchain` gives you typed reads and writes. `hoodkit` gives you what a production trading
 bot, a live dashboard, or an on-chain analytics service actually needs on top of that:
@@ -38,7 +38,7 @@ npm install hoodkit hoodchain viem
 pnpm add hoodkit hoodchain viem
 ```
 
-`hoodchain` and `viem` are required peer dependencies — `hoodkit` never bundles them, so your
+`hoodchain` and `viem` are required peer dependencies. `hoodkit` never bundles them, so your
 app controls the exact versions. Two more peers are optional and only needed if you use the
 feature that requires them:
 
@@ -50,7 +50,7 @@ feature that requires them:
 | `better-sqlite3` `>=11 <14` | `Indexer`/`createIndexer` only | optional |
 | `ws` `^8.18.0` | kept external for environments that need it alongside `hoodchain` | optional |
 
-Node ≥ 20. If a peer is missing at runtime for the feature you're using, `hoodkit` throws a
+Node `^22.20.0 || >=24.5.0` (the `engines` field). If a peer is missing at runtime for the feature you're using, `hoodkit` throws a
 clear error telling you which package to install (see [`createIndexer`](#indexer) for an
 example) rather than failing silently.
 
@@ -428,6 +428,53 @@ covered by a unit test in [`tests/unit`](./tests/unit) and documented here.
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
+
+## FAQ
+
+### What is hoodkit, and how is it different from hoodchain?
+
+`hoodchain` is the base SDK: a typed client, the Stock Token registry, quotes, swaps, USDG and launchpad reads.
+`hoodkit` is a layer on top of it. Every module takes a `HoodClient` from `createHoodClient()` in `hoodchain`, which is
+why `hoodchain` is a required peer dependency.
+
+### What network does it talk to, and do I need an API key?
+
+Robinhood Chain mainnet, chain ID 4663, through whatever RPC your `HoodClient` uses (the public RPC by default).
+No API key or account is needed for streams, the cache, batching or the indexer. The live tests run against mainnet with no key.
+Only `useSwap().swap` and a TWAP run with `dryRun: false` send transactions, and those need a wallet-backed client.
+
+### How do I stream live prices or swaps without losing events on a dropped connection?
+
+`streamPrices(hood, ['AAPL'])` emits a `PriceTick` only when a feed's Chainlink round advances (polling every 4000 ms by default).
+`streamSwaps`, `streamLaunches` and `streamPortfolio` run on `runLogCursor`, which only advances its block cursor after a range
+is decoded, so a failed poll re-reads the same range instead of skipping it. Consume a `Stream<T>` with `for await` or `.on('data')`.
+
+### Which peer dependencies do I have to install?
+
+Required: `hoodchain` (`^0.1.0`) and `viem` (`^2.55.0`). Optional: `react` (`>=18 <20`) for `hoodkit/react`, `better-sqlite3`
+(`>=11 <14`) for the indexer, and `ws` (`^8.18.0`). The indexer throws `hoodkit indexer requires the optional peer dependency "better-sqlite3"`
+if it is missing: run `npm i better-sqlite3`.
+
+### Does the TWAP executor spend real funds by default?
+
+No. `createTwapExecutor` runs in dry-run mode whenever the client has no wallet (`dryRun` defaults to `client.wallet === null`),
+and then each slice is only quoted and simulated with `eth_call`. A real run needs a wallet-backed client, and `spendCap`
+(a `SpendCap`) caps the cumulative amount; an `AbortSignal` in `signal` stops it.
+
+### How do I cache RPC reads and avoid hitting rate limits?
+
+`createHoodCache(hood)` wraps quote, multiplier, portfolio, position and USDG balance reads. Concurrent identical calls collapse into
+one upstream read (`cache.stats` shows `hits`, `misses` and `coalesced`). Default TTLs are 2 s for quotes, 5 s for portfolios and balances,
+10 minutes for multipliers and 1 hour for the registry. Pass `ttls` to change them or `store` to back the cache with Redis.
+
+### Can I use it in React or Next.js?
+
+Yes, through `hoodkit/react`: `HoodProvider`, `useQuote`, `usePortfolio`, `useLaunches` and `useSwap`. Subscriptions start inside
+`useEffect`, so server renders stay inert. `examples/react-demo` is a Vite dashboard that uses every hook.
+
+### Is hoodkit on npm?
+
+Yes, as `hoodkit` (version 0.1.1, the same as `package.json`). Install it with `npm install hoodkit hoodchain viem`.
 
 ## Star History
 
