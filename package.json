@@ -71,8 +71,8 @@
     "better-sqlite3": ">=11 <14",
     "hoodchain": "^0.1.0",
     "react": ">=18 <20",
-    "viem": "^2.55.0",
-    "ws": "^8.18.0"
+    "viem": "^2.58.11",
+    "ws": "^8.23.2"
   },
   "peerDependenciesMeta": {
     "better-sqlite3": {
@@ -88,7 +88,7 @@
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.0",
     "@types/node": "^24.0.0",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "@types/ws": "^8.18.0",
     "better-sqlite3": "^12.0.0",
     "hoodchain": "^0.1.1",
@@ -96,10 +96,10 @@
     "tsup": "^9.0.0",
     "typedoc": "^0.28.0",
     "typescript": "^5.9.0",
-    "viem": "^2.55.0",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5",
-    "ws": "^8.18.0"
+    "viem": "^2.58.11",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.2"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
